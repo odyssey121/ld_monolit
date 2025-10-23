@@ -1,0 +1,102 @@
+@charset "utf-8";
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* ------------------------------- RESET ------------------------------- */
+
+html {margin: 0; padding: 0; height: 100%;}
+body, div, span, ul, ol, li, h1, h2, h3, h4, h5, h6, pre, a, font, small, strong, b, u, i, center, label, form, fieldset, input, button, textarea, img, p, table, tr, th, td, dl, dt, dd {margin: 0; padding: 0; border: 0; outline: 0; font-size: 100%; background: transparent;}
+table {border-collapse: collapse; border-spacing: 0;}
+ol, ul, li {list-style: none;}
+h1, h2, h3, h4, h5, h6 {font-size: 100%; font-weight: normal;}
+input, button, textarea, select, optgroup, option {font-family: inherit; font-size: inherit; font-style: inherit; font-weight: inherit;}
+input[type=text], input[type=submit], textarea{-webkit-appearance: none;}
+input[type=text]::placeholder {color: #929BAD; font-size: 14px;}
+input:-webkit-autofill {-webkit-box-shadow: inset 0 0 0 50px #fff !important; -webkit-text-fill-color: #1d1d1e !important; color: #1d1d1e !important;}
+select {outline: 0;}
+:focus {outline: none;}
+* {-webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box;}
+*:before, *:after {-webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box;}
+::-moz-focus-inner {border: 0; padding: 0;}
+
+/* ------------------------------- DEFAULT ------------------------------- */
+html {-webkit-tap-highlight-color: rgba(0, 0, 0, 0);}
+
+a {color: var(--text-black); -webkit-transition: all 0.2s ease-out; -o-transition:all 0.2s ease-out; transition: all 0.2s ease-out; text-decoration: none; font-family: "SF Pro Display", roboto, arial, sans-serif; }
+a:hover {text-decoration: none;}
+
+img {vertical-align: middle;}
+.dn {display: none;}
+
+.ld_mn_container {width: 100%; padding: 0; margin-left: auto; margin-right: auto; max-width: 1678px;}
+.ld_md_container {width: 100%; padding: 0; margin-left: auto; margin-right: auto; max-width: 1560px;}
+.ld_input_search {padding: 6px 36px 6px 16px; border-radius: 10px; color: var(--text-grey); font-size: 16px;}
+button:hover {cursor: pointer;}
+
+:root {
+    --ui-primary: #21338D;
+    --main-blue: #1841C5;
+    --main-blue-dark: #21338D;
+    --main-gradient-1: linear-gradient(125.01deg, #134BEA 6.89%, #252A6B 71.37%, #252A6B 128.01%, #164DEA 179.15%);
+    --main-gradient-2: linear-gradient(239.75deg, #8BBCFF 9.28%, #267CD9 84.44%);
+    --bg-black: #0C1B23;
+    --bg-white: #FFFFFF;
+    --bg-gray: #EBECF3;
+    --bg-disabled: #EEEDED;
+    --text-black: #08114E;
+    --text-grey: #97A2BD;
+    --text-white: #FFFFFF;
+    --stroke-gray: #00000033;
+    --system-warning: #FFB82E;
+    --system-success: #439F6E;
+    --system-error: #FB5252;
+    --text-accent: #3B3CCC;
+}
+
+body {
+    background-color: var(--bg-gray);
+    -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; direction: ltr;
+    color: #332C27; display: block; min-width: 320px; font-family: "SF Pro Display", roboto, arial, sans-serif; font-weight: 400;
+    font-size: 13px; height: 100%; width: 100%; position: relative; line-height: 1.154;
+    -webkit-font-smoothing: subpixel-antialiased; -moz-osx-font-smoothing: auto; letter-spacing: -0.15px;
+}
+/*BUTTON*/
+.form_btn_secondary {color: var(--main-blue-dark);border: 1px solid var(--main-blue-dark); border-radius: 30px;}
+.form_btn_secondary:hover {background: var(--main-blue-dark); color: var(--text-white);}
+/*INPUT FORMS*/
+.form_input_gray input {background: #EBECF3; padding: 15px 15px 13px 20px; font-size: 14px;
+    color: var(--text-black);}
+.form_input_white input {background: var(--bg-white); padding: 15px 15px 13px 20px; font-size: 14px;
+    color: var(--text-black);}
+/*SELECTS*/
+.form_input_select, .select_grey_item {background: var(--bg-white); padding: 15px 15px 13px 20px; font-size: 14px;
+    color: var(--text-black);}
+.form_input_select, .select_grey_item:hover {background: var(--bg-gray);}
+.form_select_multiple input {background: #EBECF3; padding: 15px 15px 13px 20px; font-size: 14px;
+    color: var(--text-black);}
+.form_select_multiple, .select_multiple_item {background: var(--bg-white); padding: 15px 15px 13px 20px; font-size: 14px;
+    color: var(--text-black);}
+/*DROPDOWN*/
+.ld_form_dropdown {background: var(--bg-white); padding: 15px 15px 13px 20px; font-size: 14px;
+    color: var(--text-black); border-radius: 8px;}
+
+.ld_form_dropdown {color: var(--text-black); font-size: 16px; line-height: 20px; position: relative;}
+.ld_form_dropdown[data-state="open"] > svg {transform: rotate(180deg) translateY(-25%); top: 25%; }
+.ld_form_dropdown > svg {position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: transparent;}
+.ld_drop_item {cursor: default; background: var(--bg-white); pointer-events: none; width: 100%;}
+.ld_drop_item > div {width: inherit; pointer-events: auto;}
+.ld_drop_item:hover {cursor: default}
+/*CHECKOBOX*/
+.ld_check_group > fieldset {padding: 20px 16px;}
+.ld_check_group > fieldset > .ld_check_group_item:not(:last-child) {margin-bottom: 10px;}
+.ld_check_group > fieldset > .ld_check_group_item > div {width: unset}
+.ld_check_group > fieldset > .ld_check_group_item > div:first-child {margin-right: 8px;}
+.ld_check_group > fieldset > .ld_check_group_item > div label {color: var(--text-black)}
+.ld_check_group_item {display: flex; align-items: center;}
+.ld_check_group_item button > span {background: var(--main-blue)}
+.ld_check_group_item button > span > span {background: var(--bg-white)}
+/*SINPUT SLIDER*/
+.form_slider {}
+.form_slider .track {background: var(--main-blue-dark); height: 2px; }
+.form_slider .thumb {background: var(--main-blue-dark); border: none; width: 10px; height: 10px;}
+.app_btn_hv:hover {background: var(--main-blue-dark); color: var(--text-white) !important;}

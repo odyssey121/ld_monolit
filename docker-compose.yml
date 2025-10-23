@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  nuxt-app:
+    container_name: mnl-front
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+    networks:
+      - mnl-front-network
+
+networks:
+  mnl-front-network:
